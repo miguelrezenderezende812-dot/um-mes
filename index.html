@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz nosso primeiro mês!</title>
+    <style>
+        @import url('https://fonts.googleapis.com');
+
+        :root {
+            --cor-envelope: #ff4d6d;
+            --cor-envelope-claro: #ff758f;
+            --cor-papel: #ffffff;
+        }
+
+        body {
+            background-color: #ffe4e1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cena {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* O ENVELOPE (Que vai sumir) */
+        .envelope-wrapper {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            transition: opacity 0.8s 1.2s ease; /* Some após a carta sair */
+            cursor: pointer;
+        }
+
+        .envelope-base {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background-color: var(--cor-envelope);
+            border-radius: 0 0 10px 10px;
+            z-index: 2;
+        }
+
+        .aba {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 120px solid var(--cor-envelope-claro);
+            transform-origin: top;
+            transition: transform 0.5s 0.2s;
+            z-index: 4;
+        }
+
+        .envelope-base::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            border-left: 160px solid #ff8fa3;
+            border-top: 110px solid transparent;
+            border-bottom: 110px solid #ff8fa3;
+            border-radius: 0 0 0 10px;
+        }
+
+        .envelope-base::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            border-right: 160px solid #ff8fa3;
+            border-top: 110px solid transparent;
+            border-bottom: 110px solid #ff8fa3;
+            border-radius: 0 0 10px 0;
+        }
+
+        /* A CARTA (O Papel que permanece) */
+        .carta-papel {
+            position: absolute;
+            background: var(--cor-papel);
+            width: 280px;
+            height: 180px;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 1; /* Começa atrás do envelope */
+            transition: all 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0.9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .texto-carta {
+            opacity: 0;
+            transition: opacity 1s 1.5s;
+            overflow-y: auto;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #d63384;
+            margin-top: 0;
+        }
+
+        p {
+            font-size: 0.85rem;
+            color: #444;
+            line-height: 1.5;
+            text-align: justify;
+        }
+
+        /* ANIMAÇÃO DE ABERTURA */
+        .cena.aberta .aba {
+            transform: rotateX(180deg);
+        }
+
+        .cena.aberta .envelope-wrapper {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .cena.aberta .carta-papel {
+            z-index: 10;
+            width: 350px;
+            height: 550px;
+            transform: translateY(-50px); /* Sobe um pouco enquanto cresce */
+            opacity: 1;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .cena.aberta .texto-carta {
+            opacity: 1;
+        }
+
+        /* Confetes e Instrução */
+        .instrucao {
+            position: absolute;
+            top: -50px;
+            color: #d63384;
+            font-weight: bold;
+            animation: bounce 1s infinite;
+        }
+
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        .confete {
+            position: absolute;
+            width: 10px; height: 10px;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cena" id="cenaAmor">
+        <div class="instrucao" id="dica">Toque no envelope ❤️</div>
+
+        <!-- Envelope que vai sumir -->
+        <div class="envelope-wrapper" onclick="abrirSurpresa()">
+            <div class="aba"></div>
+            <div class="envelope-base"></div>
+        </div>
+
+        <!-- Papel que vai ficar -->
+        <div class="carta-papel">
+            <div class="texto-carta">
+                <h1>Feliz nosso primeiro mês! ❤️</h1>
+                <p>Parece pouco tempo no calendário, mas no meu coração sinto que já vivemos uma vida inteira de momentos bons. Nesses trinta dias, você transformou minha rotina, trouxe um brilho novo pro meu olhar e me mostrou como é gostoso ter alguém especial para compartilhar a vida.</p>
+                <p>Cada conversa, cada risada e até os silêncios confortáveis ao seu lado me deram a certeza de que eu quero muito mais.</p>
+                <p>Obrigado por ser exatamente quem você é, por todo o carinho e por ter entrado no meu caminho com tanta leveza. Esse é só o comecinho da nossa história, o primeiro capítulo de um livro que eu faço questão de escrever com você todos os dias.</p>
+                <p>Que venham muitos outros meses repletos de cumplicidade, beijos e esse amor que só cresce. Te amo daqui até a eternidade! ✨🌹</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function abrirSurpresa() {
+            const cena = document.getElementById('cenaAmor');
+            const dica = document.getElementById('dica');
+            
+            if(!cena.classList.contains('aberta')) {
+                cena.classList.add('aberta');
+                dica.style.display = 'none';
+                
+                // Chuva de confetes
+                for(let i = 0; i < 150; i++) {
+                    setTimeout(criarConfete, Math.random() * 2000);
+                }
+            }
+        }
+
+        function criarConfete() {
+            const cores = ['#ff4d6d', '#ffb3c1', '#ffc2d1', '#fb6f92', '#ffffff', '#ffd700'];
+            const confete = document.createElement('div');
+            confete.style.position = 'absolute';
+            confete.style.width = '10px';
+            confete.style.height = '10px';
+            confete.style.backgroundColor = cores[Math.floor(Math.random() * cores.length)];
+            confete.style.left = Math.random() * 100 + 'vw';
+            confete.style.top = '-20px';
+            confete.style.zIndex = '100';
+            confete.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+            
+            const duracao = Math.random() * 3 + 2;
+            confete.animate([
+                { transform: `translateY(0) rotate(0)`, opacity: 1 },
+                { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+            ], {
+                duration: duracao * 1000,
+                easing: 'linear'
+            });
+
+            document.body.appendChild(confete);
+            setTimeout(() => confete.remove(), duracao * 1000);
+        }
+    </script>
+</body>
+</html>
